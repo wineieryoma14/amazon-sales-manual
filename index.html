@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon セラーセントラル売上管理ツール — 導入マニュアル</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'メイリオ', sans-serif;
+    background: #f5f7fa;
+    color: #333;
+    line-height: 1.8;
+    font-size: 15px;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ヘッダー */
+  .hero {
+    background: linear-gradient(135deg, #232f3e 0%, #37475a 100%);
+    color: #fff;
+    padding: 48px 32px;
+    border-radius: 16px;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+  .hero p {
+    font-size: 15px;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  /* スクリーンショット */
+  .screenshot {
+    background: #f0f2f5;
+    border: 2px dashed #ccc;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 16px 0;
+    text-align: center;
+    color: #999;
+    font-size: 13px;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .screenshot img {
+    max-width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .screenshot .placeholder-icon {
+    font-size: 32px;
+    opacity: 0.4;
+  }
+
+  /* 悩み解消セクション */
+  .pain-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .pain-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 18px;
+    border: 1px solid #e0e4e8;
+  }
+  .pain-card .icon {
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+  .pain-card h4 {
+    font-size: 14px;
+    color: #c62828;
+    margin-bottom: 4px;
+  }
+  .pain-card p {
+    font-size: 13px;
+    color: #666;
+  }
+  .solve-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 18px;
+    border: 1px solid #e0e4e8;
+  }
+  .solve-card .icon {
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+  .solve-card h4 {
+    font-size: 14px;
+    color: #1565C0;
+    margin-bottom: 4px;
+  }
+  .solve-card p {
+    font-size: 13px;
+    color: #666;
+  }
+
+  /* セクション */
+  .section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #232f3e;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #ff9900;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section h2 .num {
+    background: #ff9900;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .section h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #37475a;
+    margin: 24px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid #ff9900;
+  }
+
+  /* リスト */
+  ol, ul {
+    padding-left: 24px;
+    margin: 12px 0;
+  }
+  ol li, ul li {
+    margin-bottom: 8px;
+  }
+  ol li strong, ul li strong {
+    color: #232f3e;
+  }
+
+  /* ステップ（番号付き手順） */
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0;
+  }
+  .steps li {
+    position: relative;
+    padding-left: 44px;
+    margin-bottom: 14px;
+    min-height: 32px;
+    display: flex;
+    align-items: flex-start;
+  }
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    background: #37475a;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* テーブル */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  table th {
+    background: #37475a;
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+  }
+  table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #e8ecf0;
+  }
+  table tr:nth-child(even) td {
+    background: #f9fafb;
+  }
+
+  /* 注意・ポイントボックス */
+  .note {
+    background: #fff8e6;
+    border-left: 4px solid #ff9900;
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+  }
+  .note strong {
+    color: #b36b00;
+  }
+  .info {
+    background: #e8f4fd;
+    border-left: 4px solid #2196F3;
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+  }
+  .info strong {
+    color: #1565C0;
+  }
+  .warning {
+    background: #fce4ec;
+    border-left: 4px solid #e53935;
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+  }
+  .warning strong {
+    color: #c62828;
+  }
+
+  /* コードブロック */
+  code {
+    background: #f0f2f5;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: 'SFMono-Regular', 'Consolas', monospace;
+    color: #c62828;
+  }
+
+  /* FAQ */
+  .faq-item {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e8ecf0;
+  }
+  .faq-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .faq-q {
+    font-weight: 700;
+    color: #232f3e;
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .faq-a {
+    color: #555;
+    font-size: 14px;
+  }
+
+  /* シート構成カード */
+  .sheet-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sheet-card {
+    background: #f5f7fa;
+    border-radius: 10px;
+    padding: 16px;
+    border: 1px solid #e0e4e8;
+  }
+  .sheet-card.visible {
+    border-left: 4px solid #ff9900;
+  }
+  .sheet-card.hidden {
+    border-left: 4px solid #ccc;
+    opacity: 0.8;
+  }
+  .sheet-card h4 {
+    font-size: 14px;
+    color: #232f3e;
+    margin-bottom: 4px;
+  }
+  .sheet-card p {
+    font-size: 13px;
+    color: #666;
+  }
+  .sheet-card .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+  }
+  .sheet-card .tag.show { background: #fff3cd; color: #856404; }
+  .sheet-card .tag.hide { background: #e8ecf0; color: #666; }
+
+  /* 色見本 */
+  .color-sample {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-right: 4px;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+
+  /* レスポンシブ */
+  @media (max-width: 600px) {
+    .container { padding: 20px 16px 60px; }
+    .hero { padding: 32px 20px; }
+    .hero h1 { font-size: 20px; }
+    .section { padding: 20px; }
+    .sheet-cards { grid-template-columns: 1fr; }
+    .pain-points { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- ヘッダー -->
+<div class="hero">
+  <h1>Amazon セラーセントラル<br>売上管理ツール</h1>
+  <p>導入マニュアル</p>
+  <p style="margin-top: 16px; font-size: 13px; opacity: 0.75; line-height: 1.7;">
+    商品別利益の自動計算 / 在庫状況の一元管理 / キャッシュフローの可視化<br>
+    月次レポート出力（PDF・CSV） / グラフによる売上・利益推移の確認
+  </p>
+</div>
+
+<!-- こんな悩みはありませんか？ -->
+<div class="section">
+  <h2>こんな悩みはありませんか？</h2>
+  <div class="pain-points">
+    <div class="pain-card">
+      <div class="icon">📊</div>
+      <h4>利益がよくわからない</h4>
+      <p>販売手数料・FBA手数料・配送料など差し引くと、結局いくら儲かっているのか把握できていない</p>
+    </div>
+    <div class="pain-card">
+      <div class="icon">📦</div>
+      <h4>在庫の状況が見えない</h4>
+      <p>どの商品が長期滞留しているのか、在庫にいくら資金が眠っているのか一目でわからない</p>
+    </div>
+    <div class="pain-card">
+      <div class="icon">💰</div>
+      <h4>キャッシュフローが不透明</h4>
+      <p>入金額と支出のバランスが把握しづらく、手元にいくら残るのか見通せない</p>
+    </div>
+    <div class="pain-card">
+      <div class="icon">⏰</div>
+      <h4>管理に時間がかかりすぎる</h4>
+      <p>Excelで手作業で集計していて、毎月何時間もかかっている。ミスも起きやすい</p>
+    </div>
+  </div>
+
+  <h2 style="margin-top: 32px;">このツールで解決できます</h2>
+  <div class="pain-points">
+    <div class="solve-card">
+      <div class="icon">✅</div>
+      <h4>商品別の利益が一目瞭然</h4>
+      <p>SKUごとに売上・各手数料・仕入れ原価・粗利・利益率を自動計算。赤字商品もすぐ発見できます</p>
+    </div>
+    <div class="solve-card">
+      <div class="icon">✅</div>
+      <h4>在庫状況をリアルタイム把握</h4>
+      <p>在庫金額合計・滞留日数を自動表示。30日以上・50日以上の滞留商品を色分けでアラート</p>
+    </div>
+    <div class="solve-card">
+      <div class="icon">✅</div>
+      <h4>キャッシュフローを月次で可視化</h4>
+      <p>月ごとの入金・売上・手数料・仕入れ原価・純利益を一覧表示。次回入金の予測額も表示</p>
+    </div>
+    <div class="solve-card">
+      <div class="icon">✅</div>
+      <h4>CSVを入れるだけ、ほぼ自動</h4>
+      <p>セラーセントラルからダウンロードしたCSVをGoogleドライブに入れるだけ。自動で取り込み・集計されます</p>
+    </div>
+    <div class="solve-card">
+      <div class="icon">✅</div>
+      <h4>月次レポートをワンクリック出力</h4>
+      <p>月別のPDF・CSVレポートを自動生成。確定申告や税理士への提出にそのまま使えます</p>
+    </div>
+    <div class="solve-card">
+      <div class="icon">✅</div>
+      <h4>グラフで売上・利益の推移を確認</h4>
+      <p>週次売上推移・月次利益推移・手数料内訳をグラフで自動表示。経営判断に役立ちます</p>
+    </div>
+  </div>
+</div>
+
+<!-- 1. 事前準備 -->
+<div class="section">
+  <h2><span class="num">1</span>事前準備</h2>
+  <p>必要なものは<strong>Googleアカウントだけ</strong>です。</p>
+  <ul>
+    <li>Googleスプレッドシート</li>
+    <li>Googleドライブ</li>
+    <li>Google Apps Script</li>
+  </ul>
+  <div class="info">
+    <strong>追加のソフトウェアや課金は一切不要です。</strong>Googleアカウントがあればすぐに始められます。
+  </div>
+</div>
+
+<!-- 2. テンプレートのコピー手順 -->
+<div class="section">
+  <h2><span class="num">2</span>テンプレートのコピー手順</h2>
+  <ol class="steps">
+    <li>共有されたスプレッドシートのリンクを開く</li>
+    <li>「コピーを作成」の画面が表示されます</li>
+    <li>名前を「Amazon売上管理_〇〇（あなたの名前）」などに変更</li>
+    <li>保存先を選んで <strong>コピーを作成</strong> をクリック</li>
+  </ol>
+  <div class="info">
+    <strong>これであなた専用の管理シートが作成されます。</strong>他の人とデータが混ざることはありません。
+  </div>
+</div>
+
+<!-- 3. 初回セットアップ -->
+<div class="section">
+  <h2><span class="num">3</span>初回セットアップ</h2>
+
+  <h3>GASの実行権限の許可</h3>
+  <ol class="steps">
+    <li>コピーしたスプレッドシートを開く</li>
+    <li>メニューバーに <strong>Amazon売上管理</strong> というメニューが表示されます（表示まで数秒かかることがあります）</li>
+    <li><strong>Amazon売上管理 → 初回セットアップ</strong> をクリック</li>
+  </ol>
+  <div class="screenshot" style="background: #fff; border: 1px solid #e0e4e8;">
+    <img src="images/01_menu.png" alt="Amazon売上管理メニュー">
+  </div>
+  <ol class="steps" start="4">
+    <li>「承認が必要です」というダイアログが表示されるので <strong>権限を確認</strong> をクリック</li>
+  </ol>
+  <div class="screenshot" style="background: #fff; border: 1px solid #e0e4e8;">
+    <img src="images/02a_auth_required.png" alt="承認が必要ですダイアログ">
+  </div>
+  <ol class="steps" start="5">
+    <li>Googleアカウントを選択</li>
+    <li>「このアプリは Google で確認されていません」と表示されるので、左下の <strong>詳細</strong> をクリック</li>
+  </ol>
+  <div class="screenshot" style="background: #fff; border: 1px solid #e0e4e8;">
+    <img src="images/02b_not_verified.png" alt="このアプリはGoogleで確認されていません">
+  </div>
+  <ol class="steps" start="7">
+    <li>「詳細」を開いた後、下部に表示される <strong>〇〇（安全でないページ）に移動</strong> をクリック</li>
+  </ol>
+  <div class="screenshot" style="background: #fff; border: 1px solid #e0e4e8;">
+    <img src="images/02c_detail_clicked.png" alt="詳細をクリック後の画面">
+  </div>
+  <ol class="steps" start="8">
+    <li>権限の一覧が表示されるので <strong>すべて選択</strong> にチェックを入れて <strong>続行</strong> をクリック</li>
+  </ol>
+  <div class="screenshot" style="background: #fff; border: 1px solid #e0e4e8;">
+    <img src="images/02d_permissions.png" alt="権限チェック前">
+  </div>
+  <div class="screenshot" style="background: #fff; border: 1px solid #e0e4e8;">
+    <img src="images/02e_permissions_checked.png" alt="権限チェック後">
+  </div>
+
+  <div class="note">
+    <strong>注意:</strong> セットアップの実行が完了すると、スプレッドシート側に完了ダイアログが表示されます。<strong>スプレッドシートの画面に戻って「OK」をクリック</strong>するまで処理は完了しませんので、必ずスプレッドシートに戻って確認してください。
+  </div>
+
+  <div class="note">
+    <strong>注意:</strong> これはあなた自身のスクリプトに対する権限許可です。外部に情報が送られることはありません。
+  </div>
+
+  <h3>セットアップ完了後に作成されるもの</h3>
+  <ul>
+    <li>Googleドライブに <strong>Amazon_CSV</strong> フォルダ</li>
+    <li>Amazon_CSV 内に <strong>処理済み</strong> サブフォルダ</li>
+    <li>1時間おきの自動取り込みトリガー</li>
+  </ul>
+
+  <p style="margin-top: 16px; font-weight: 700;">表示されるシート（3つ）:</p>
+  <table>
+    <tr><th>シート名</th><th>用途</th></tr>
+    <tr><td>ダッシュボード</td><td>月次KPI・在庫状況・キャッシュフロー・グラフ</td></tr>
+    <tr><td>商品別利益管理</td><td>SKU別の売上・手数料・利益（仕入れ単価の入力もここ）</td></tr>
+    <tr><td>在庫・仕入れ管理</td><td>現在の在庫一覧・仕入れ単価/仕入れ日の入力</td></tr>
+  </table>
+  <p style="font-size: 13px; color: #888;">※ 裏側に生データシートと原価履歴シートが自動作成されますが、非表示なので触る必要はありません。</p>
+</div>
+
+<!-- 4. セラーセントラルからのレポートダウンロード方法 -->
+<div class="section">
+  <h2><span class="num">4</span>セラーセントラルからのレポートダウンロード</h2>
+  <p>Amazonセラーセントラルから<strong>3種類のレポート</strong>をダウンロードします。</p>
+
+  <h3>4-1. トランザクションレポート</h3>
+  <p style="font-size: 13px; color: #888; margin-bottom: 8px;">売上・手数料・利益の元データ</p>
+  <ol class="steps">
+    <li><a href="https://sellercentral-japan.amazon.com" target="_blank">セラーセントラル</a> にログイン</li>
+    <li>左側メニューの <strong>支払い</strong> にカーソルを合わせる</li>
+    <li><strong>レポートリポジトリ</strong> をクリック</li>
+  </ol>
+  <div class="screenshot" style="background: #fff; border: 1px solid #e0e4e8;">
+    <img src="images/06_sc_payment_menu.png" alt="支払い→レポートリポジトリ">
+  </div>
+  <ol class="steps" start="4">
+    <li>「レポートの種類」ドロップダウンで <strong>トランザクション</strong> を選択</li>
+    <li>「月」で対象月を選び、「年」で対象年を選択</li>
+    <li><strong>レポートをリクエスト</strong> をクリック</li>
+    <li>しばらく待つと「CSVをダウンロード」ボタンが表示されるのでクリック</li>
+  </ol>
+  <div class="screenshot" style="background: #fff; border: 1px solid #e0e4e8;">
+    <img src="images/07_sc_transaction.png" alt="トランザクションレポートのダウンロード画面">
+  </div>
+  <div class="note">
+    <strong>ポイント:</strong> 月単位でダウンロードしてください。ファイル名はそのままでOKです。
+  </div>
+
+  <h3>4-2. FBA在庫管理レポート</h3>
+  <p style="font-size: 13px; color: #888; margin-bottom: 8px;">FBA在庫の元データ</p>
+  <ol class="steps">
+    <li>セラーセントラルにログイン</li>
+    <li>左側メニューの <strong>レポート</strong> にカーソルを合わせ、<strong>Fulfillment</strong> をクリック</li>
+  </ol>
+  <div class="screenshot" style="background: #fff; border: 1px solid #e0e4e8;">
+    <img src="images/08_sc_report_menu.png" alt="レポート→Fulfillment">
+  </div>
+  <ol class="steps" start="3">
+    <li>左側メニューの「在庫」から <strong>FBA在庫管理</strong> をクリック（または「最近閲覧したレポート」から選択）</li>
+  </ol>
+  <div class="screenshot" style="background: #fff; border: 1px solid #e0e4e8;">
+    <img src="images/09_sc_fulfillment.png" alt="フルフィルメントレポートページ">
+  </div>
+  <ol class="steps" start="4">
+    <li><strong>.csv 形式でのダウンロードをリクエスト</strong> をクリック</li>
+    <li>しばらく待つと「ダウンロード」ボタンが表示されるのでクリック</li>
+  </ol>
+  <div class="screenshot" style="background: #fff; border: 1px solid #e0e4e8;">
+    <img src="images/10_sc_fba_inventory.png" alt="FBA在庫管理レポートのダウンロード画面">
+  </div>
+  <div class="note">
+    <strong>ポイント:</strong> FBA在庫レポートは「今この瞬間の在庫状況」です。最新のものを入れれば前回分は自動で上書きされます。
+  </div>
+
+  <h3>4-3. 出品詳細レポート</h3>
+  <p style="font-size: 13px; color: #888; margin-bottom: 8px;">自己発送商品の在庫データ</p>
+  <ol class="steps">
+    <li>セラーセントラルにログイン</li>
+    <li>左側メニューの <strong>レポート</strong> にカーソルを合わせ、<strong>出品レポート</strong> をクリック</li>
+  </ol>
+  <div class="screenshot" style="background: #fff; border: 1px solid #e0e4e8;">
+    <img src="images/11_sc_listing_menu.png" alt="レポート→出品レポート">
+  </div>
+  <ol class="steps" start="3">
+    <li>「レポートの種類を選択」で <strong>出品詳細レポート</strong> を選択し、<strong>レポートをリクエスト</strong></li>
+    <li>生成完了後、<strong>ダウンロード</strong> をクリック</li>
+  </ol>
+  <div class="screenshot" style="background: #fff; border: 1px solid #e0e4e8;">
+    <img src="images/12_sc_listing_report.png" alt="出品レポートのダウンロード画面">
+  </div>
+  <div class="info">
+    <strong>自己発送の商品がない場合（全てFBA出品の場合）、このレポートは不要です。</strong>
+  </div>
+</div>
+
+<!-- 5. レポートの入れ方 -->
+<div class="section">
+  <h2><span class="num">5</span>レポートの入れ方</h2>
+  <ol class="steps">
+    <li><a href="https://drive.google.com" target="_blank">Googleドライブ</a> を開く</li>
+    <li><strong>Amazon_CSV</strong> フォルダを開く</li>
+    <li>ダウンロードしたレポートファイルを<strong>ドラッグ&ドロップ</strong>で入れる</li>
+    <li>以上！ <strong>1時間以内に自動で取り込まれます</strong></li>
+  </ol>
+  <div class="screenshot" style="background: #fff; border: 1px solid #e0e4e8;">
+    <img src="images/13_drive_home.png" alt="GoogleドライブにAmazon_CSVフォルダ">
+  </div>
+  <p>フォルダを開いて、ダウンロードしたCSVファイルをドラッグ&ドロップで入れてください。</p>
+  <div class="screenshot" style="background: #fff; border: 1px solid #e0e4e8;">
+    <img src="images/14_drive_csv_folder.png" alt="Amazon_CSVフォルダの中身">
+  </div>
+
+  <div class="info">
+    <strong>すぐに反映させたい場合:</strong> スプレッドシートを開いて <strong>Amazon売上管理 → CSV取り込み実行</strong> をクリック
+  </div>
+
+  <h3>ファイルの自動判別ルール</h3>
+  <table>
+    <tr><th>ファイル名に含まれる文字</th><th>判別結果</th></tr>
+    <tr><td><code>Transaction</code> または <code>Monthly</code></td><td>トランザクションレポート</td></tr>
+    <tr><td><code>出品詳細</code> または <code>Listing</code></td><td>出品詳細レポート</td></tr>
+    <tr><td>上記以外</td><td>FBA在庫レポート</td></tr>
+  </table>
+  <p style="font-size: 13px; color: #888;">セラーセントラルからダウンロードしたままのファイル名で大丈夫です。</p>
+</div>
+
+<!-- 6. 仕入れ単価の入力方法 -->
+<div class="section">
+  <h2><span class="num">6</span>仕入れ単価の入力方法</h2>
+  <p>仕入れ単価の入力は<strong>2か所</strong>からできます。</p>
+
+  <h3>方法1: 在庫・仕入れ管理シート</h3>
+  <p style="font-size: 13px; color: #888; margin-bottom: 8px;">現在の在庫がある商品の入力</p>
+  <ol class="steps">
+    <li><strong>在庫・仕入れ管理</strong> シートを開く</li>
+    <li>青い背景の <strong>【仕入れ単価】</strong> 列に金額を入力</li>
+    <li>青い背景の <strong>【仕入れ日】</strong> 列に仕入れた日付を入力</li>
+    <li>入力した瞬間に在庫金額が自動計算されます</li>
+  </ol>
+
+  <h3>方法2: 商品別利益管理シート</h3>
+  <p style="font-size: 13px; color: #888; margin-bottom: 8px;">売り切れた商品も含む入力</p>
+  <ol class="steps">
+    <li>ダッシュボードで対象月を選択</li>
+    <li><strong>商品別利益管理</strong> シートを開く</li>
+    <li>青い背景の <strong>【仕入れ単価】</strong> 列に金額を入力</li>
+    <li>入力した瞬間に仕入れ原価合計・粗利・利益率が自動計算されます</li>
+  </ol>
+
+  <div class="warning">
+    <strong>重要:</strong> 入力したデータは裏側の「原価履歴」に自動保存されます。商品が売り切れて在庫から消えても、利益計算にはずっと反映され続けます。
+  </div>
+
+  <h3>全月分の入力手順（初回セットアップ時）</h3>
+  <ol class="steps">
+    <li>ダッシュボードで <strong>1月</strong> を選択 → 商品別利益管理で仕入れ単価を入力</li>
+    <li>ダッシュボードで <strong>2月</strong> を選択 → 商品別利益管理で仕入れ単価を入力</li>
+    <li>ダッシュボードで <strong>3月</strong> を選択 → 商品別利益管理で仕入れ単価を入力</li>
+    <li>全月分入力し終わったら <strong>Amazon売上管理 → 集計を再計算</strong> を1回実行</li>
+  </ol>
+  <div class="info">
+    <strong>これでダッシュボードのKPI・キャッシュフローに全て反映されます。</strong>
+  </div>
+</div>
+
+<!-- 7. 各シートの見方 -->
+<div class="section">
+  <h2><span class="num">7</span>各シートの見方</h2>
+
+  <h3>ダッシュボード</h3>
+  <p>一番最初に見るシートです。上部の「表示月」で月を切り替えられます。</p>
+  <div class="screenshot" style="background: #fff; border: 1px solid #e0e4e8;">
+    <img src="images/03_dashboard.png" alt="ダッシュボードの画面">
+    <span style="font-size: 12px; color: #999;">※ 画面はダミーデータを使用しています</span>
+  </div>
+  <ul>
+    <li><strong>月次KPI</strong> — 売上合計・手数料合計・手数料控除後利益・仕入れ原価合計・粗利・粗利率・販売数量・前月比</li>
+    <li><strong>在庫状況</strong> — 在庫金額合計・在庫商品数・滞留30日以上の商品数</li>
+    <li><strong>キャッシュフロー</strong> — 月ごとの入金額・売上・手数料・配送ラベル・月額登録料・仕入れ原価・純利益</li>
+    <li><strong>グラフ</strong> — 週次売上推移（棒グラフ）・月次利益推移（折れ線）・手数料の内訳（円グラフ）</li>
+  </ul>
+
+  <h3>商品別利益管理</h3>
+  <p>選択した月に売れた商品のSKUごとの利益一覧です。</p>
+  <div class="screenshot" style="background: #fff; border: 1px solid #e0e4e8;">
+    <img src="images/04_profit.png" alt="商品別利益管理の画面">
+    <span style="font-size: 12px; color: #999;">※ 画面はダミーデータを使用しています</span>
+  </div>
+  <ul>
+    <li><span class="color-sample" style="background:#FFCCCC;"></span><strong>赤背景</strong> — 赤字商品（粗利がマイナス）</li>
+    <li><span class="color-sample" style="background:#FFFFCC;"></span><strong>黄色背景</strong> — 利益率10%以下（要注意）</li>
+    <li><span class="color-sample" style="background:#D6EAF8;"></span><strong>青背景の【仕入れ単価】列</strong> — ここに金額を入力すると粗利・利益率が即時計算</li>
+  </ul>
+  <div class="warning">
+    <strong>重要:</strong> 【仕入れ単価】は必ず入力してください。未入力のままだと仕入れ原価が0円として計算され、利益率が実際より高く表示されてしまいます。
+  </div>
+
+  <h3>在庫・仕入れ管理</h3>
+  <p>現在の在庫状況と仕入れ情報の一覧です。</p>
+  <div class="screenshot" style="background: #fff; border: 1px solid #e0e4e8;">
+    <img src="images/05_inventory.png" alt="在庫・仕入れ管理の画面">
+    <span style="font-size: 12px; color: #999;">※ 画面はダミーデータを使用しています</span>
+  </div>
+  <ul>
+    <li>上部にサマリー（在庫金額合計・在庫商品数・未入力件数）</li>
+    <li><span class="color-sample" style="background:#FFFFCC;"></span><strong>黄色背景</strong> — 仕入れから30日以上経過</li>
+    <li><span class="color-sample" style="background:#FF9999;"></span><strong>赤背景</strong> — 仕入れから50日以上経過（値下げや損切りを検討）</li>
+    <li><span class="color-sample" style="background:#D6EAF8;"></span><strong>青背景の【仕入れ単価】【仕入れ日】列</strong> — ここに入力してください</li>
+  </ul>
+  <div class="warning">
+    <strong>重要:</strong> 【仕入れ単価】と【仕入れ日】は必ず入力してください。未入力だと在庫金額や滞留日数が正しく計算されず、利益管理の精度が下がります。
+  </div>
+</div>
+
+<!-- 8. 月次の運用の流れ -->
+<div class="section">
+  <h2><span class="num">8</span>月次の運用の流れ</h2>
+
+  <h3>毎月やること</h3>
+  <ol class="steps">
+    <li><strong>月初に前月分のレポートをダウンロード</strong>（トランザクション・FBA在庫・出品詳細）</li>
+    <li>Googleドライブの <strong>Amazon_CSV</strong> フォルダに入れる</li>
+    <li>自動取り込みを待つ（最大1時間）または <strong>Amazon売上管理 → CSV取り込み実行</strong></li>
+    <li><strong>在庫・仕入れ管理</strong> で新しい商品の仕入れ単価・仕入れ日を入力</li>
+    <li><strong>ダッシュボードを確認</strong>（利益率・滞留在庫・キャッシュフロー）</li>
+    <li>必要に応じて <strong>Amazon売上管理 → 集計を再計算</strong> を実行</li>
+  </ol>
+
+  <h3>おすすめの運用頻度</h3>
+  <table>
+    <tr><th>レポート</th><th>頻度</th><th>タイミング</th></tr>
+    <tr><td>トランザクション</td><td>月1回</td><td>月初（前月分）</td></tr>
+    <tr><td>FBA在庫</td><td>月1〜2回</td><td>月初 + 月半ば</td></tr>
+    <tr><td>出品詳細</td><td>月1回</td><td>月初（自己発送がある場合）</td></tr>
+    <tr><td>仕入れ単価の入力</td><td>新商品追加時</td><td>その都度</td></tr>
+  </table>
+</div>
+
+<!-- 9. 月次レポート出力 -->
+<div class="section">
+  <h2><span class="num">9</span>月次レポート出力（PDF・CSV）</h2>
+
+  <p>確定申告や税理士への提出用に、月別のレポートをPDFとCSVで出力できます。</p>
+
+  <h3>出力手順</h3>
+  <ol class="steps">
+    <li>メニューの <strong>Amazon売上管理 → 月次レポート出力</strong> をクリック</li>
+    <li>出力したい月を選択して <strong>出力</strong> をクリック</li>
+    <li>「出力中です。しばらくお待ちください...」と表示されるので待つ</li>
+    <li>完了ダイアログが表示されたら <strong>OK</strong></li>
+  </ol>
+
+  <div class="note">
+    <strong>初回のみ権限の追加許可が必要です。</strong> 「承認が必要です」と表示されたら、初回セットアップ時と同じ手順で許可してください。
+  </div>
+
+  <ol class="steps">
+    <li>「権限を確認」をクリック</li>
+    <li>「このアプリはGoogleで確認されていません」と表示されたら、左下の <strong>詳細</strong> をクリック</li>
+    <li><strong>〇〇（安全でないページ）に移動</strong> をクリック</li>
+    <li>権限の一覧画面で <strong>「すべて選択」にチェック</strong> を入れて <strong>続行</strong> をクリック</li>
+  </ol>
+
+  <div class="info">
+    「すべて選択」のチェックボックスが表示されない場合は、そのまま <strong>続行</strong> を押すだけで大丈夫です。
+  </div>
+
+  <div class="screenshot">
+    <img src="images/17a_report_not_verified.png" alt="権限許可画面1">
+  </div>
+  <div class="screenshot">
+    <img src="images/17b_report_detail_clicked.png" alt="権限許可画面2 - 詳細クリック後">
+  </div>
+  <div class="screenshot">
+    <img src="images/17c_report_permissions.png" alt="権限許可画面3 - すべて選択して続行">
+  </div>
+
+  <h3>出力されるファイル</h3>
+  <table>
+    <tr><th>ファイル</th><th>内容</th><th>用途</th></tr>
+    <tr><td>月次レポート_YYYYMM.pdf</td><td>月次KPI・キャッシュフロー・商品別利益一覧</td><td>税理士への提出・社内保管</td></tr>
+    <tr><td>月次レポート_YYYYMM_商品別明細.csv</td><td>SKU別の売上・手数料・仕入原価・粗利</td><td>会計ソフトへの取り込み・詳細分析</td></tr>
+  </table>
+
+  <h3>保存先</h3>
+  <p>Googleドライブに <strong>月次レポート</strong> フォルダが自動作成され、その中に保存されます。</p>
+  <div class="screenshot">
+    <img src="images/15_report_drive_home.png" alt="Googleドライブに月次レポートフォルダ">
+  </div>
+  <div class="screenshot">
+    <img src="images/16_report_folder.png" alt="月次レポートフォルダの中身（PDF・CSV）">
+  </div>
+</div>
+
+<!-- 10. よくある質問 -->
+<div class="section">
+  <h2><span class="num">10</span>よくある質問</h2>
+
+  <div class="faq-item">
+    <div class="faq-q">Q. メニューに「Amazon売上管理」が表示されない</div>
+    <div class="faq-a">スプレッドシートを一度閉じて、再度開いてください。メニューはスプレッドシートを開いたタイミングで生成されます。</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Q. データが取り込まれない</div>
+    <div class="faq-a">
+      以下を確認してください：
+      <ol style="margin-top: 8px;">
+        <li>ファイルが <code>Amazon_CSV</code> フォルダの直下にあるか（サブフォルダに入っていないか）</li>
+        <li>ファイルの拡張子が <code>.csv</code> または <code>.txt</code> か</li>
+        <li>手動取り込み（Amazon売上管理 → CSV取り込み実行）を試す</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Q. 仕入れ単価を入力しないとどうなる？</div>
+    <div class="faq-a">仕入れ原価が0として計算されるため、利益率が実際より高く表示されてしまいます。<strong>正確な利益を把握するために、仕入れ単価と仕入れ日は必ず入力してください。</strong></div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Q. 同じCSVを2回入れてしまった</div>
+    <div class="faq-a">問題ありません。トランザクションレポートは重複排除機能があり二重に取り込まれません。FBA在庫・出品詳細レポートは最新データで上書きされます。</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Q. 前月比が表示されない</div>
+    <div class="faq-a">前月のデータがない場合は表示されません。2ヶ月分以上のトランザクションデータを取り込むと表示されます。</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Q. ダッシュボードの数字が更新されない</div>
+    <div class="faq-a">仕入れ単価を入力した後、ダッシュボードへの反映は <strong>Amazon売上管理 → 集計を再計算</strong> を実行してください。</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Q. スプレッドシートが重くなってきた</div>
+    <div class="faq-a"><strong>拡張機能 → Apps Script</strong> を開き、非表示シート「トランザクション生データ」の古いデータを削除してから <strong>Amazon売上管理 → 集計を再計算</strong> を実行してください。</div>
+  </div>
+</div>
+
+<!-- 補足: シート構成一覧 -->
+<div class="section">
+  <h2>補足: シート構成一覧</h2>
+  <div class="sheet-cards">
+    <div class="sheet-card visible">
+      <span class="tag show">表示</span>
+      <h4>ダッシュボード</h4>
+      <p>月次KPI・キャッシュフロー・グラフ</p>
+    </div>
+    <div class="sheet-card visible">
+      <span class="tag show">表示 + 手動入力</span>
+      <h4>商品別利益管理</h4>
+      <p>SKU別の利益集計＋仕入れ単価入力</p>
+    </div>
+    <div class="sheet-card visible">
+      <span class="tag show">表示 + 手動入力</span>
+      <h4>在庫・仕入れ管理</h4>
+      <p>在庫一覧＋仕入れ単価/仕入れ日入力</p>
+    </div>
+    <div class="sheet-card hidden">
+      <span class="tag hide">非表示（自動）</span>
+      <h4>トランザクション生データ</h4>
+      <p>売上・手数料の生データ</p>
+    </div>
+    <div class="sheet-card hidden">
+      <span class="tag hide">非表示（自動）</span>
+      <h4>FBA在庫生データ</h4>
+      <p>FBA在庫の生データ</p>
+    </div>
+    <div class="sheet-card hidden">
+      <span class="tag hide">非表示（自動）</span>
+      <h4>出品詳細レポート生データ</h4>
+      <p>出品一覧の生データ</p>
+    </div>
+    <div class="sheet-card hidden">
+      <span class="tag hide">非表示（自動）</span>
+      <h4>原価履歴</h4>
+      <p>仕入れ単価の永久保存</p>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
