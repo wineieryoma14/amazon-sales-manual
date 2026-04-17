@@ -506,14 +506,15 @@
     <li>1時間おきの自動取り込みトリガー</li>
   </ul>
 
-  <p style="margin-top: 16px; font-weight: 700;">表示されるシート（3つ）:</p>
+  <p style="margin-top: 16px; font-weight: 700;">表示されるシート（4つ）:</p>
   <table>
     <tr><th>シート名</th><th>用途</th></tr>
     <tr><td>ダッシュボード</td><td>月次KPI・在庫状況・キャッシュフロー・グラフ</td></tr>
-    <tr><td>商品別利益管理</td><td>SKU別の売上・手数料・利益（仕入れ単価の入力もここ）</td></tr>
-    <tr><td>在庫・仕入れ管理</td><td>現在の在庫一覧・仕入れ単価/仕入れ日の入力</td></tr>
+    <tr><td>商品別利益管理</td><td>SKU別の売上・手数料・利益（自動表示）</td></tr>
+    <tr><td>在庫・仕入れ管理</td><td>現在の在庫一覧（自動表示）</td></tr>
+    <tr><td>仕入れ記録</td><td><strong>仕入れ情報を入力する唯一のシート</strong></td></tr>
   </table>
-  <p style="font-size: 13px; color: #888;">※ 裏側に生データシートと原価履歴シートが自動作成されますが、非表示なので触る必要はありません。</p>
+  <p style="font-size: 13px; color: #888;">※ 裏側に生データシートが自動作成されますが、非表示なので触る必要はありません。</p>
 </div>
 
 <!-- 4. セラーセントラルからのレポートダウンロード方法 -->
@@ -522,7 +523,12 @@
   <p>Amazonセラーセントラルから<strong>3種類のレポート</strong>をダウンロードします。</p>
 
   <h3>4-1. トランザクションレポート</h3>
-  <p style="font-size: 13px; color: #888; margin-bottom: 8px;">売上・手数料・利益の元データ</p>
+  <div class="info">
+    <strong>これは何？</strong> Amazonでの売上・各種手数料・入金額など、お金の動きがすべて記録されたレポートです。「いつ・何が・いくらで売れて・手数料がいくらだったか」がわかります。
+  </div>
+  <div class="note">
+    <strong>なぜ取り込む？</strong> このレポートがないと、売上・手数料・利益の計算ができません。商品別利益管理やダッシュボードのすべての数値の元データになります。
+  </div>
   <ol class="steps">
     <li><a href="https://sellercentral-japan.amazon.com" target="_blank">セラーセントラル</a> にログイン</li>
     <li>左側メニューの <strong>支払い</strong> にカーソルを合わせる</li>
@@ -545,7 +551,12 @@
   </div>
 
   <h3>4-2. FBA在庫管理レポート</h3>
-  <p style="font-size: 13px; color: #888; margin-bottom: 8px;">FBA在庫の元データ</p>
+  <div class="info">
+    <strong>これは何？</strong> AmazonのFBA倉庫に今ある在庫の一覧です。商品名・SKU・ASIN・数量など、FBAに預けている商品の情報がすべて含まれています。
+  </div>
+  <div class="warning">
+    <strong>なぜ取り込む？</strong> 在庫・仕入れ管理シートの元データになります。また、このレポートを取り込むことで新しい商品が「仕入れ記録」シートに自動追加されます。<strong>新しい商品を出品したら必ず取り込んでください。</strong>取り込まないとその商品が仕入れ記録に表示されず、仕入れ情報を入力できません。
+  </div>
   <ol class="steps">
     <li>セラーセントラルにログイン</li>
     <li>左側メニューの <strong>レポート</strong> にカーソルを合わせ、<strong>Fulfillment</strong> をクリック</li>
@@ -571,7 +582,12 @@
   </div>
 
   <h3>4-3. 出品詳細レポート</h3>
-  <p style="font-size: 13px; color: #888; margin-bottom: 8px;">自己発送商品の在庫データ</p>
+  <div class="info">
+    <strong>これは何？</strong> 自己発送（FBAを使わず自分で発送する）商品の出品情報一覧です。商品名・SKU・ASIN・価格・数量などが含まれています。
+  </div>
+  <div class="note">
+    <strong>なぜ取り込む？</strong> 自己発送の商品を在庫・仕入れ管理に反映させるために必要です。FBA在庫レポートと同様、このレポートを取り込むと新しい商品が「仕入れ記録」シートに自動追加されます。
+  </div>
   <ol class="steps">
     <li>セラーセントラルにログイン</li>
     <li>左側メニューの <strong>レポート</strong> にカーソルを合わせ、<strong>出品レポート</strong> をクリック</li>
@@ -622,43 +638,37 @@
   <p style="font-size: 13px; color: #888;">セラーセントラルからダウンロードしたままのファイル名で大丈夫です。</p>
 </div>
 
-<!-- 6. 仕入れ単価の入力方法 -->
+<!-- 6. 仕入れ情報の入力方法 -->
 <div class="section">
-  <h2><span class="num">6</span>仕入れ単価の入力方法</h2>
-  <p>仕入れ単価の入力は<strong>2か所</strong>からできます。</p>
-
-  <h3>方法1: 在庫・仕入れ管理シート</h3>
-  <p style="font-size: 13px; color: #888; margin-bottom: 8px;">現在の在庫がある商品の入力</p>
-  <ol class="steps">
-    <li><strong>在庫・仕入れ管理</strong> シートを開く</li>
-    <li>青い背景の <strong>【仕入れ単価】</strong> 列に金額を入力</li>
-    <li>青い背景の <strong>【仕入れ日】</strong> 列に仕入れた日付を入力</li>
-    <li>入力した瞬間に在庫金額が自動計算されます</li>
-  </ol>
-
-  <h3>方法2: 商品別利益管理シート</h3>
-  <p style="font-size: 13px; color: #888; margin-bottom: 8px;">売り切れた商品も含む入力</p>
-  <ol class="steps">
-    <li>ダッシュボードで対象月を選択</li>
-    <li><strong>商品別利益管理</strong> シートを開く</li>
-    <li>青い背景の <strong>【仕入れ単価】</strong> 列に金額を入力</li>
-    <li>入力した瞬間に仕入れ原価合計・粗利・利益率が自動計算されます</li>
-  </ol>
+  <h2><span class="num">6</span>仕入れ情報の入力方法</h2>
+  <p>仕入れ情報の入力は <strong>「仕入れ記録」シートのみ</strong> で行います。商品別利益管理や在庫・仕入れ管理シートへの直接入力はできません。</p>
 
   <div class="warning">
-    <strong>重要:</strong> 入力したデータは裏側の「原価履歴」に自動保存されます。商品が売り切れて在庫から消えても、利益計算にはずっと反映され続けます。
+    <strong>重要:</strong> 必ず先にCSVレポートを取り込んでから、仕入れ情報を入力してください。CSVを取り込むと、仕入れ記録シートに商品が自動追加されます。
   </div>
 
-  <h3>全月分の入力手順（初回セットアップ時）</h3>
+  <h3>入力手順</h3>
   <ol class="steps">
-    <li>ダッシュボードで <strong>1月</strong> を選択 → 商品別利益管理で仕入れ単価を入力</li>
-    <li>ダッシュボードで <strong>2月</strong> を選択 → 商品別利益管理で仕入れ単価を入力</li>
-    <li>ダッシュボードで <strong>3月</strong> を選択 → 商品別利益管理で仕入れ単価を入力</li>
-    <li>全月分入力し終わったら <strong>Amazon売上管理 → 集計を再計算</strong> を1回実行</li>
+    <li><strong>仕入れ記録</strong> シートを開く</li>
+    <li>CSVを取り込むと、SKU・商品名が自動で一覧に追加されています</li>
+    <li>青い背景の <strong>「数量」「仕入れ単価」「仕入れ日」</strong> を入力</li>
+    <li>入力した瞬間に商品別利益管理・在庫管理・ダッシュボードに自動反映されます</li>
   </ol>
+
+  <h3>同じ商品を別の日に仕入れた場合</h3>
+  <ol class="steps">
+    <li>その商品の行の左端にある <strong>☑（チェックボックス）</strong> をクリック</li>
+    <li>下にSKU・商品名がコピーされた新しい行が追加されます</li>
+    <li>新しい行に数量・仕入れ単価・仕入れ日を入力</li>
+  </ol>
+
   <div class="info">
-    <strong>これでダッシュボードのKPI・キャッシュフローに全て反映されます。</strong>
+    仕入れ単価は自動で <strong>加重平均</strong> が計算されます。仕入れ日は最も古い日付が採用されます。<br>
+    <strong>例:</strong> 5個 × ¥1,000 と 3個 × ¥1,200 を仕入れた場合 → 平均単価 ¥1,075 として自動計算
   </div>
+
+  <h3>間違って行を追加した場合</h3>
+  <p>その行を <strong>右クリック → 「行を削除」</strong> で消せます。他のシートに影響はありません。</p>
 </div>
 
 <!-- 7. 各シートの見方 -->
@@ -687,10 +697,11 @@
   <ul>
     <li><span class="color-sample" style="background:#FFCCCC;"></span><strong>赤背景</strong> — 赤字商品（粗利がマイナス）</li>
     <li><span class="color-sample" style="background:#FFFFCC;"></span><strong>黄色背景</strong> — 利益率10%以下（要注意）</li>
-    <li><span class="color-sample" style="background:#D6EAF8;"></span><strong>青背景の【仕入れ単価】列</strong> — ここに金額を入力すると粗利・利益率が即時計算</li>
+    <li>仕入れ単価は「仕入れ記録」シートから自動反映されます（このシートでは編集できません）</li>
+    <li>商品名をクリックするとAmazonの商品ページに飛べます</li>
   </ul>
-  <div class="warning">
-    <strong>重要:</strong> 【仕入れ単価】は必ず入力してください。未入力のままだと仕入れ原価が0円として計算され、利益率が実際より高く表示されてしまいます。
+  <div class="info">
+    仕入れ単価が未入力の商品は、粗利 = 手数料控除後利益として表示されます。正確な利益を把握するために、仕入れ記録シートでできるだけ入力してください。
   </div>
 
   <h3>在庫・仕入れ管理</h3>
@@ -703,11 +714,9 @@
     <li>上部にサマリー（在庫金額合計・在庫商品数・未入力件数）</li>
     <li><span class="color-sample" style="background:#FFFFCC;"></span><strong>黄色背景</strong> — 仕入れから30日以上経過</li>
     <li><span class="color-sample" style="background:#FF9999;"></span><strong>赤背景</strong> — 仕入れから50日以上経過（値下げや損切りを検討）</li>
-    <li><span class="color-sample" style="background:#D6EAF8;"></span><strong>青背景の【仕入れ単価】【仕入れ日】列</strong> — ここに入力してください</li>
+    <li>仕入れ単価・仕入れ日は「仕入れ記録」シートから自動反映されます（このシートでは編集できません）</li>
+    <li>商品名をクリックするとAmazonの商品ページに飛べます</li>
   </ul>
-  <div class="warning">
-    <strong>重要:</strong> 【仕入れ単価】と【仕入れ日】は必ず入力してください。未入力だと在庫金額や滞留日数が正しく計算されず、利益管理の精度が下がります。
-  </div>
 </div>
 
 <!-- 8. 月次の運用の流れ -->
@@ -719,18 +728,23 @@
     <li><strong>月初に前月分のレポートをダウンロード</strong>（トランザクション・FBA在庫・出品詳細）</li>
     <li>Googleドライブの <strong>Amazon_CSV</strong> フォルダに入れる</li>
     <li>自動取り込みを待つ（最大1時間）または <strong>Amazon売上管理 → CSV取り込み実行</strong></li>
-    <li><strong>在庫・仕入れ管理</strong> で新しい商品の仕入れ単価・仕入れ日を入力</li>
+    <li><strong>仕入れ記録</strong> シートで新しい商品の数量・仕入れ単価・仕入れ日を入力</li>
     <li><strong>ダッシュボードを確認</strong>（利益率・滞留在庫・キャッシュフロー）</li>
-    <li>必要に応じて <strong>Amazon売上管理 → 集計を再計算</strong> を実行</li>
+    <li>数字がおかしい場合や反映されていない場合は <strong>Amazon売上管理 → 集計を再計算</strong> を実行してください。仕入れ記録・在庫・利益をすべて再計算して正しい状態に更新します</li>
   </ol>
+
+  <div class="warning">
+    <strong style="color: #CC0000;">仕入れ記録の入力は月1回ではありません。</strong><br>
+    新しい商品を仕入れて出品したら、その都度「仕入れ記録」シートに数量・仕入れ単価・仕入れ日を入力してください。入力を忘れると、その商品の利益が正しく計算されません。
+  </div>
 
   <h3>おすすめの運用頻度</h3>
   <table>
-    <tr><th>レポート</th><th>頻度</th><th>タイミング</th></tr>
-    <tr><td>トランザクション</td><td>月1回</td><td>月初（前月分）</td></tr>
-    <tr><td>FBA在庫</td><td>月1〜2回</td><td>月初 + 月半ば</td></tr>
-    <tr><td>出品詳細</td><td>月1回</td><td>月初（自己発送がある場合）</td></tr>
-    <tr><td>仕入れ単価の入力</td><td>新商品追加時</td><td>その都度</td></tr>
+    <tr><th>作業内容</th><th>頻度</th><th>タイミング</th></tr>
+    <tr><td>トランザクションレポート取り込み</td><td>月1回</td><td>月初（前月分）</td></tr>
+    <tr><td>FBA在庫レポート取り込み</td><td><strong>新商品出品時 + 月1回</strong></td><td><strong>新商品をFBAに納品したら必ず</strong> + 月初</td></tr>
+    <tr><td>出品詳細レポート取り込み</td><td><strong>新商品出品時 + 月1回</strong></td><td><strong>自己発送で新商品を出品したら必ず</strong> + 月初</td></tr>
+    <tr><td>仕入れ記録の入力</td><td><strong>都度</strong></td><td><strong>新商品を仕入れて出品するたび</strong></td></tr>
   </table>
 </div>
 
@@ -812,8 +826,8 @@
   </div>
 
   <div class="faq-item">
-    <div class="faq-q">Q. 仕入れ単価を入力しないとどうなる？</div>
-    <div class="faq-a">仕入れ原価が0として計算されるため、利益率が実際より高く表示されてしまいます。<strong>正確な利益を把握するために、仕入れ単価と仕入れ日は必ず入力してください。</strong></div>
+    <div class="faq-q">Q. 仕入れ情報を入力しないとどうなる？</div>
+    <div class="faq-a">仕入れ原価が0として計算されるため、利益率が実際より高く表示されてしまいます。<strong>正確な利益を把握するために、仕入れ記録シートでできるだけ入力してください。</strong></div>
   </div>
 
   <div class="faq-item">
@@ -827,8 +841,13 @@
   </div>
 
   <div class="faq-item">
-    <div class="faq-q">Q. ダッシュボードの数字が更新されない</div>
-    <div class="faq-a">仕入れ単価を入力した後、ダッシュボードへの反映は <strong>Amazon売上管理 → 集計を再計算</strong> を実行してください。</div>
+    <div class="faq-q">Q. 仕入れ記録に入力しても他のシートに反映されない</div>
+    <div class="faq-a">仕入れ記録シートの「数量」「仕入れ単価」「仕入れ日」の列に入力すると自動で反映されます。反映されない場合は <strong>Amazon売上管理 → 集計を再計算</strong> を実行してください。</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Q. 同じ商品を別の価格で仕入れた場合はどうする？</div>
+    <div class="faq-a">仕入れ記録シートで、その商品の左端のチェックボックスをクリックすると行が追加されます。それぞれの行に数量・単価・日付を入力すると、自動で加重平均が計算されます。</div>
   </div>
 
   <div class="faq-item">
@@ -847,14 +866,19 @@
       <p>月次KPI・キャッシュフロー・グラフ</p>
     </div>
     <div class="sheet-card visible">
-      <span class="tag show">表示 + 手動入力</span>
+      <span class="tag show">表示</span>
       <h4>商品別利益管理</h4>
-      <p>SKU別の利益集計＋仕入れ単価入力</p>
+      <p>SKU別の利益集計</p>
+    </div>
+    <div class="sheet-card visible">
+      <span class="tag show">表示</span>
+      <h4>在庫・仕入れ管理</h4>
+      <p>在庫一覧</p>
     </div>
     <div class="sheet-card visible">
       <span class="tag show">表示 + 手動入力</span>
-      <h4>在庫・仕入れ管理</h4>
-      <p>在庫一覧＋仕入れ単価/仕入れ日入力</p>
+      <h4>仕入れ記録</h4>
+      <p>仕入れ情報の入力</p>
     </div>
     <div class="sheet-card hidden">
       <span class="tag hide">非表示（自動）</span>
@@ -870,11 +894,6 @@
       <span class="tag hide">非表示（自動）</span>
       <h4>出品詳細レポート生データ</h4>
       <p>出品一覧の生データ</p>
-    </div>
-    <div class="sheet-card hidden">
-      <span class="tag hide">非表示（自動）</span>
-      <h4>原価履歴</h4>
-      <p>仕入れ単価の永久保存</p>
     </div>
   </div>
 </div>
