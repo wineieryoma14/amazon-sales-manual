@@ -616,6 +616,9 @@
     <li>ダウンロードしたレポートファイルを<strong>ドラッグ&ドロップ</strong>で入れる</li>
     <li>以上！ <strong>1時間以内に自動で取り込まれます</strong></li>
   </ol>
+  <div class="warning">
+    <strong>注意:</strong> ファイルは必ず <code>Amazon_CSV</code> フォルダの直下に入れてください。<strong>「処理済み」フォルダには入れないでください。</strong>「処理済み」フォルダは取り込み完了後にファイルが自動で移動される場所です。ここに直接入れるとツールに認識されません。
+  </div>
   <div class="screenshot" style="background: #fff; border: 1px solid #e0e4e8;">
     <img src="images/13_drive_home.png" alt="GoogleドライブにAmazon_CSVフォルダ">
   </div>
@@ -818,7 +821,7 @@
     <div class="faq-a">
       以下を確認してください：
       <ol style="margin-top: 8px;">
-        <li>ファイルが <code>Amazon_CSV</code> フォルダの直下にあるか（サブフォルダに入っていないか）</li>
+        <li>ファイルが <code>Amazon_CSV</code> フォルダの直下にあるか（<strong>「処理済み」フォルダに入れていないか</strong>）</li>
         <li>ファイルの拡張子が <code>.csv</code> または <code>.txt</code> か</li>
         <li>手動取り込み（Amazon売上管理 → CSV取り込み実行）を試す</li>
       </ol>
